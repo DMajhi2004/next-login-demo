@@ -46,7 +46,7 @@ const HomePage = () => {
 
   //  Handle Edit
   const handleEdit = (banner) => {
-    router.push(/course-management/edit-course-faq/${banner.id}); //###edit folder
+    router.push(/home/edit-banner/${banner.id}); //###edit folder
   };
 
   const handelDelete = (banner) => {
@@ -56,7 +56,7 @@ const HomePage = () => {
 
   const handelConfirmDelete = async () => {
     if (!itemToDelete) return;
-    const deleteLoadingToast = toast.loading("Deleting Course...");
+    const deleteLoadingToast = toast.loading("Deleting Banners...");
     try {
       const response = await fetchWithAuth(/home/banner/${itemToDelete.id}, {
         method: "DELETE",
@@ -76,49 +76,6 @@ const HomePage = () => {
       toast.error(error, { id: deleteLoadingToast });
     }
   };
-
-  // const data = [
-  //   {
-  //     id: 1,
-  //     title: "Summer Sale Banner",
-  //     image: "uploads/banner1.jpg",
-  //     status: "Active",
-  //     createdAt: "2025-06-10",
-  //     updatedAt: "2025-06-20",
-  //   },
-  //   {
-  //     id: 2,
-  //     title: "New Product Launch",
-  //     image: "uploads/banner2.png",
-  //     status: "Inactive",
-  //     createdAt: "2025-05-01",
-  //     updatedAt: "2025-05-15",
-  //   },
-  //   {
-  //     id: 3,
-  //     title: "Winter Clearance",
-  //     image: "uploads/banner3.jpg",
-  //     status: "Active",
-  //     createdAt: "2025-01-05",
-  //     updatedAt: "2025-01-20",
-  //   },
-  //   {
-  //     id: 4,
-  //     title: "Flash Deal Week",
-  //     image: "uploads/banner4.webp",
-  //     status: "Inactive",
-  //     createdAt: "2025-09-12",
-  //     updatedAt: "2025-09-18",
-  //   },
-  //   {
-  //     id: 5,
-  //     title: "Black Friday Sale",
-  //     image: "uploads/banner5.jpg",
-  //     status: "Active",
-  //     createdAt: "2025-11-01",
-  //     updatedAt: "2025-11-10",
-  //   },
-  // ];
 
   if (isLoading) {
     return (
@@ -145,24 +102,19 @@ const HomePage = () => {
         <Table
           heading="All Banners"
           columns={[
-            { key: "id", label: "ID" },
+            // { key: "id", label: "ID" },
             // { key: "category_id", label: "Category ID" },
             { key: "title", label: "Banner Title" },
+            { key: "subtitle", label: "Banner Sub Title" },
+            { key: "desc", label: "Desccription" },
             { key: "image", label: "Image" },
-            { key: "createdAt", label: "Created Date" },
-            { key: "updatedAt", label: "Last Updated Date" },
-            { key: "status", label: "Status" },
-            { key: "action", label: "Actions" },
           ]}
           data={banners?.map((item) => ({
-            id: item?.id,
-            // category_id: item.category_id,
+            // id: item?.id,
             title: item?.title || "",
+            subtitle: item?.banner_sub_title || "",
+            desc: item?.description || "",
             image: item?.image || "No Image Available",
-            status: item?.status ? "Active" : "Inactive",
-            createdAt: formatedDate(item?.created_at) || "",
-            updatedAt: formatedDate(item?.updated_at) || "",
-            status: item?.status ? "Active" : "Inactive",
           }))}
           searchPlaceholder="Search banner..."
           onEdit={handleEdit}
@@ -170,10 +122,12 @@ const HomePage = () => {
           isButton={true}
           buttonLabel="Add New Banner"
           onButtonClick={() => {
-            router.push(/home/addBanner);
+            router.push(/home/add-banner);
           }}
         />
       </div>
+
+      {/* confirmation Delete Modal */}
       {isConfirmModalOpen && (
         <ConfirmationModal
           isOpen={isConfirmModalOpen}
